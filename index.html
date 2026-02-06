@@ -2,94 +2,275 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AI Masterclass</title>
-    <!-- iPhone Optimization -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>AI Academy</title>
+    
+    <!-- iPhone App Meta Tags -->
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <link rel="apple-touch-icon" href="https://cdn-icons-png.flaticon.com/512/2103/2103633.png">
-    
+    <meta name="apple-mobile-web-app-title" content="AI Academy">
+    <link rel="apple-touch-icon" href="https://cdn-icons-png.flaticon.com/512/2991/2991148.png">
+
     <style>
-        :root { --primary: #007aff; --bg: #f2f2f7; --card: #ffffff; }
-        body { font-family: -apple-system, BlinkMacSystemFont, sans-serif; background: var(--bg); margin: 0; padding: 20px; padding-bottom: 100px; }
-        h1 { font-size: 24px; font-weight: 800; text-align: center; margin-bottom: 30px; }
-        .phase-tag { background: #34c759; color: white; padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: bold; margin-bottom: 10px; display: inline-block; }
-        .card { background: var(--card); border-radius: 15px; padding: 20px; margin-bottom: 25px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
-        h2 { font-size: 18px; margin: 0 0 10px 0; color: #1c1c1e; }
-        p { color: #8e8e93; font-size: 14px; margin-bottom: 15px; }
-        .resource-btn { 
-            display: flex; align-items: center; justify-content: space-between;
-            background: #f8f8f8; padding: 12px 15px; border-radius: 10px; 
-            text-decoration: none; color: #007aff; font-weight: 600; margin-bottom: 8px;
-            border: 1px solid #eee;
+        :root {
+            --primary: #5856D6; /* Royal Purple */
+            --secondary: #007AFF; /* Apple Blue */
+            --success: #34C759;
+            --bg: #F2F2F7;
+            --card-bg: rgba(255, 255, 255, 0.8);
         }
-        .resource-btn:active { background: #ebebeb; }
-        .practice-box { border-left: 4px solid #ff9500; background: #fff9f0; padding: 10px; border-radius: 0 8px 8px 0; margin-top: 10px; font-size: 13px; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg);
+            margin: 0;
+            padding: 0;
+            color: #1C1C1E;
+            padding-bottom: 100px; /* Space for bottom nav */
+        }
+
+        /* Top Header */
+        header {
+            background: var(--primary);
+            color: white;
+            padding: 60px 20px 30px 20px;
+            border-bottom-left-radius: 30px;
+            border-bottom-right-radius: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        header h1 { margin: 0; font-size: 28px; font-weight: 800; }
+        header p { opacity: 0.9; font-size: 14px; margin-top: 5px; }
+
+        .container { padding: 20px; }
+
+        /* Progress Section */
+        .progress-container {
+            background: white;
+            padding: 15px;
+            border-radius: 20px;
+            margin-top: -40px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .circle-progress {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: conic-gradient(var(--success) 0%, #eee 0%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 12px;
+        }
+
+        /* Phase Cards */
+        .phase-section { margin-top: 30px; }
+        .phase-title { 
+            font-size: 13px; 
+            font-weight: 700; 
+            color: #8E8E93; 
+            text-transform: uppercase; 
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+            margin-left: 5px;
+        }
+
+        .lesson-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 18px;
+            margin-bottom: 15px;
+            border: 1px solid white;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            transition: transform 0.2s;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .lesson-card:active { transform: scale(0.97); }
+
+        .icon-box {
+            width: 45px;
+            height: 45px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        .lesson-info { flex: 1; }
+        .lesson-info h3 { margin: 0; font-size: 16px; color: #1C1C1E; }
+        .lesson-info p { margin: 2px 0 0 0; font-size: 12px; color: #8E8E93; }
+
+        .check-btn {
+            width: 24px;
+            height: 24px;
+            border: 2px solid #C7C7CC;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .completed .check-btn {
+            background: var(--success);
+            border-color: var(--success);
+            color: white;
+        }
+
+        /* Bottom Nav */
+        nav {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            background: rgba(255,255,255,0.9);
+            backdrop-filter: blur(20px);
+            border-top: 1px solid #D1D1D6;
+            display: flex;
+            justify-content: space-around;
+            padding: 15px 0 30px 0;
+        }
+
+        .nav-item { text-align: center; color: #8E8E93; text-decoration: none; font-size: 10px; }
+        .nav-item.active { color: var(--primary); }
+        .nav-item i { display: block; font-size: 20px; margin-bottom: 4px; }
+
     </style>
 </head>
 <body>
 
-    <h1>AI Career Roadmap</h1>
+    <header>
+        <h1>AI Academy</h1>
+        <p>Your path from Beginner to Industry Ready</p>
+    </header>
 
-    <!-- PHASE 1 -->
-    <div class="card">
-        <span class="phase-tag">PHASE 1 (Month 1)</span>
-        <h2>The Mathematical Core</h2>
-        <p>Focus on intuition. Don't worry about manual calculations; understand the "What" and "Why".</p>
-        
-        <a href="https://www.youtube.com/playlist?list=PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab" class="resource-btn">📺 Linear Algebra (Visual) <span>→</span></a>
-        <a href="https://www.youtube.com/playlist?list=PLZHQObOWTQDMsr9K-rj53DwVRMYO3t5Yr" class="resource-btn">📺 Calculus (Visual) <span>→</span></a>
-        <a href="https://www.youtube.com/playlist?list=PLblh5JKOoLUK0FLuzwntyYI10UQFUhsY9" class="resource-btn">📺 Stats Fundamentals <span>→</span></a>
-        
-        <div class="practice-box">
-            <b>✍️ Practice:</b> Use <a href="https://www.khanacademy.org/math">Khan Academy</a> to solve 5 problems daily on Matrices and Derivatives.
+    <div class="container">
+        <!-- Dashboard Statistics -->
+        <div class="progress-container">
+            <div class="circle-progress" id="mainProgress">0%</div>
+            <div>
+                <div style="font-weight: 700;">Overall Progress</div>
+                <div style="font-size: 12px; color: #8E8E93;">3 of 12 Lessons Completed</div>
+            </div>
+        </div>
+
+        <!-- PHASE 1 -->
+        <div class="phase-section">
+            <div class="phase-title">Phase 1: Mathematical Foundations</div>
+            
+            <a href="https://www.youtube.com/playlist?list=PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab" target="_blank" class="lesson-card">
+                <div class="icon-box" style="background: #E5E5EA;">📐</div>
+                <div class="lesson-info">
+                    <h3>Linear Algebra</h3>
+                    <p>Visualizing Matrices & Vectors</p>
+                </div>
+                <div class="check-btn">✓</div>
+            </a>
+
+            <a href="https://www.youtube.com/playlist?list=PLZHQObOWTQDMsr9K-rj53DwVRMYO3t5Yr" target="_blank" class="lesson-card">
+                <div class="icon-box" style="background: #E5E5EA;">📈</div>
+                <div class="lesson-info">
+                    <h3>Calculus of AI</h3>
+                    <p>Gradients and Derivatives</p>
+                </div>
+                <div class="check-btn">✓</div>
+            </a>
+        </div>
+
+        <!-- PHASE 2 -->
+        <div class="phase-section">
+            <div class="phase-title">Phase 2: Programming & Data Science</div>
+            
+            <a href="https://www.kaggle.com/learn/python" target="_blank" class="lesson-card">
+                <div class="icon-box" style="background: #D1E9FF;">🐍</div>
+                <div class="lesson-info">
+                    <h3>Python for AI</h3>
+                    <p>Kaggle Interactive Course</p>
+                </div>
+                <div class="check-btn">✓</div>
+            </a>
+
+            <a href="https://www.youtube.com/playlist?list=PLUaB-1hjhk8G7S8S6yOnu9M7DAn-n-j9F" target="_blank" class="lesson-card">
+                <div class="icon-box" style="background: #D1E9FF;">🔍</div>
+                <div class="lesson-info">
+                    <h3>SQL & Analytics</h3>
+                    <p>Managing Database Projects</p>
+                </div>
+                <div class="check-btn">✓</div>
+            </a>
+        </div>
+
+        <!-- PHASE 3 -->
+        <div class="phase-section">
+            <div class="phase-title">Phase 3: Deep Learning & ML</div>
+            
+            <a href="https://www.coursera.org/specializations/machine-learning-introduction" target="_blank" class="lesson-card">
+                <div class="icon-box" style="background: #E5D1FF;">🧠</div>
+                <div class="lesson-info">
+                    <h3>Machine Learning</h3>
+                    <p>Andrew Ng (Audit Mode Free)</p>
+                </div>
+                <div class="check-btn">✓</div>
+            </a>
+
+            <a href="https://course.fast.ai/" target="_blank" class="lesson-card">
+                <div class="icon-box" style="background: #E5D1FF;">🤖</div>
+                <div class="lesson-info">
+                    <h3>Fast.ai Practical DL</h3>
+                    <p>Top-down industry approach</p>
+                </div>
+                <div class="check-btn">✓</div>
+            </a>
+        </div>
+
+        <!-- PHASE 4 -->
+        <div class="phase-section">
+            <div class="phase-title">Phase 4: Industry Deployment</div>
+            
+            <a href="https://madewithml.com/" target="_blank" class="lesson-card">
+                <div class="icon-box" style="background: #FFE5D1;">🚀</div>
+                <div class="lesson-info">
+                    <h3>MLOps & Production</h3>
+                    <p>Deploying AI to the world</p>
+                </div>
+                <div class="check-btn">✓</div>
+            </a>
         </div>
     </div>
 
-    <!-- PHASE 2 -->
-    <div class="card">
-        <span class="phase-tag" style="background: #5856d6;">PHASE 2 (Month 2)</span>
-        <h2>Data Science Tools</h2>
-        <p>Learn to clean and manipulate data using Python and SQL.</p>
-        
-        <a href="https://www.youtube.com/watch?v=pTB0EiLXUC8" class="resource-btn">📺 Python for Data Science <span>→</span></a>
-        <a href="https://www.youtube.com/watch?v=HXV3zeQKqGY" class="resource-btn">📺 SQL for Analytics <span>→</span></a>
-        <a href="https://www.kaggle.com/learn/pandas" class="resource-btn">📄 Pandas (Interactive) <span>→</span></a>
-        
-        <div class="practice-box">
-            <b>✍️ Practice:</b> Go to <a href="https://www.kaggle.com/">Kaggle.com</a> and complete the "Intro to Programming" micro-course.
-        </div>
-    </div>
+    <!-- Navigation Bar -->
+    <nav>
+        <a href="#" class="nav-item active"><i>🏠</i>Home</a>
+        <a href="https://colab.research.google.com/" target="_blank" class="nav-item"><i>💻</i>Code</a>
+        <a href="https://www.kaggle.com/competitions" target="_blank" class="nav-item"><i>🏆</i>Practice</a>
+    </nav>
 
-    <!-- PHASE 3 -->
-    <div class="card">
-        <span class="phase-tag" style="background: #ff2d55;">PHASE 3 (Months 3-4)</span>
-        <h2>Machine Learning & AI</h2>
-        <p>Building the "brain" of the application. Move from basics to Deep Learning.</p>
-        
-        <a href="https://www.youtube.com/playlist?list=PLoROMvodv4rMiGQp3WXShtMGgzqpfVfbU" class="resource-btn">📺 Machine Learning Basics <span>→</span></a>
-        <a href="https://www.youtube.com/playlist?list=PLp7pW_hS-Y8Y0y0t2wV_R4mS-Wf3f7WjM" class="resource-btn">📺 Deep Learning (Fast.ai) <span>→</span></a>
-        
-        <div class="practice-box">
-            <b>✍️ Practice:</b> Use <a href="https://colab.research.google.com/">Google Colab</a> to build a "House Price Predictor" using Linear Regression.
-        </div>
-    </div>
+    <script>
+        // Simple script to toggle completion visual
+        document.querySelectorAll('.lesson-card').forEach(card => {
+            card.addEventListener('click', function() {
+                this.classList.toggle('completed');
+                updateProgress();
+            });
+        });
 
-    <!-- PHASE 4 -->
-    <div class="card">
-        <span class="phase-tag" style="background: #000;">PHASE 4 (Industry Ready)</span>
-        <h2>Production & MLOps</h2>
-        <p>How real companies deploy AI. Learn to make your models "live".</p>
-        
-        <a href="https://www.youtube.com/watch?v=S_YIDm9C_B0" class="resource-btn">📺 MLOps Zero to Hero <span>→</span></a>
-        <a href="https://www.youtube.com/watch?v=vW7G99w1l2I" class="resource-btn">📺 Deploy with Streamlit <span>→</span></a>
-        
-        <div class="practice-box">
-            <b>✍️ Practice:</b> Upload your code to GitHub and create a "Portfolio Website" using GitHub Pages.
-        </div>
-    </div>
-
-    <p style="text-align: center; color: #8e8e93; font-size: 12px;">App created for personal learning. All resources are free.</p>
-
+        function updateProgress() {
+            const total = document.querySelectorAll('.lesson-card').length;
+            const completed = document.querySelectorAll('.completed').length;
+            const percentage = Math.round((completed / total) * 100);
+            const circle = document.getElementById('mainProgress');
+            circle.innerText = percentage + "%";
+            circle.style.background = `conic-gradient(#34C759 ${percentage}%, #eee 0%)`;
+        }
+    </script>
 </body>
 </html>
