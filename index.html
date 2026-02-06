@@ -3,51 +3,93 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AI Master Roadmap</title>
-    <!-- iPhone PWA Tags -->
+    <title>AI Masterclass</title>
+    <!-- iPhone Optimization -->
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black">
-    <meta name="apple-mobile-web-app-title" content="AI Roadmap">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="apple-touch-icon" href="https://cdn-icons-png.flaticon.com/512/2103/2103633.png">
     
     <style>
-        body { font-family: -apple-system, sans-serif; background: #f4f4f9; padding: 20px; }
-        .card { background: white; padding: 15px; border-radius: 12px; margin-bottom: 15px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
-        h1 { color: #333; text-align: center; }
-        h2 { color: #007aff; border-bottom: 1px solid #eee; padding-bottom: 5px; }
-        a { display: block; color: #1d1d1f; text-decoration: none; padding: 10px 0; border-bottom: 1px solid #f0f0f0; }
-        a:last-child { border: none; }
-        .tag { font-size: 0.8em; background: #e1e1e1; padding: 2px 6px; border-radius: 4px; margin-right: 5px; }
+        :root { --primary: #007aff; --bg: #f2f2f7; --card: #ffffff; }
+        body { font-family: -apple-system, BlinkMacSystemFont, sans-serif; background: var(--bg); margin: 0; padding: 20px; padding-bottom: 100px; }
+        h1 { font-size: 24px; font-weight: 800; text-align: center; margin-bottom: 30px; }
+        .phase-tag { background: #34c759; color: white; padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: bold; margin-bottom: 10px; display: inline-block; }
+        .card { background: var(--card); border-radius: 15px; padding: 20px; margin-bottom: 25px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+        h2 { font-size: 18px; margin: 0 0 10px 0; color: #1c1c1e; }
+        p { color: #8e8e93; font-size: 14px; margin-bottom: 15px; }
+        .resource-btn { 
+            display: flex; align-items: center; justify-content: space-between;
+            background: #f8f8f8; padding: 12px 15px; border-radius: 10px; 
+            text-decoration: none; color: #007aff; font-weight: 600; margin-bottom: 8px;
+            border: 1px solid #eee;
+        }
+        .resource-btn:active { background: #ebebeb; }
+        .practice-box { border-left: 4px solid #ff9500; background: #fff9f0; padding: 10px; border-radius: 0 8px 8px 0; margin-top: 10px; font-size: 13px; }
     </style>
 </head>
 <body>
-    <h1>AI & Data Science Roadmap</h1>
 
+    <h1>AI Career Roadmap</h1>
+
+    <!-- PHASE 1 -->
     <div class="card">
-        <h2>1. Mathematics (The Logic)</h2>
-        <a href="https://www.khanacademy.org/math/linear-algebra">📊 Linear Algebra - Khan Academy</a>
-        <a href="https://www.youtube.com/playlist?list=PLZHQObOWTQDMsr9K-rj53DwVRMYO3t5Yr">📈 Calculus Visualized - 3Blue1Brown</a>
-        <a href="https://onlinestatbook.com/2/index.html">📉 Free Stat Book - OnlineStat</a>
+        <span class="phase-tag">PHASE 1 (Month 1)</span>
+        <h2>The Mathematical Core</h2>
+        <p>Focus on intuition. Don't worry about manual calculations; understand the "What" and "Why".</p>
+        
+        <a href="https://www.youtube.com/playlist?list=PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab" class="resource-btn">📺 Linear Algebra (Visual) <span>→</span></a>
+        <a href="https://www.youtube.com/playlist?list=PLZHQObOWTQDMsr9K-rj53DwVRMYO3t5Yr" class="resource-btn">📺 Calculus (Visual) <span>→</span></a>
+        <a href="https://www.youtube.com/playlist?list=PLblh5JKOoLUK0FLuzwntyYI10UQFUhsY9" class="resource-btn">📺 Stats Fundamentals <span>→</span></a>
+        
+        <div class="practice-box">
+            <b>✍️ Practice:</b> Use <a href="https://www.khanacademy.org/math">Khan Academy</a> to solve 5 problems daily on Matrices and Derivatives.
+        </div>
     </div>
 
+    <!-- PHASE 2 -->
     <div class="card">
-        <h2>2. Data Science (Tools)</h2>
-        <a href="https://www.kaggle.com/learn/python">🐍 Python for Data - Kaggle</a>
-        <a href="https://www.kaggle.com/learn/pandas">🐼 Pandas (Data Cleaning) - Kaggle</a>
-        <a href="https://www.youtube.com/playlist?list=PLUaB-1hjhk8G7S8S6yOnu9M7DAn-n-j9F">🔎 SQL for Analytics - Alex Analyst</a>
+        <span class="phase-tag" style="background: #5856d6;">PHASE 2 (Month 2)</span>
+        <h2>Data Science Tools</h2>
+        <p>Learn to clean and manipulate data using Python and SQL.</p>
+        
+        <a href="https://www.youtube.com/watch?v=pTB0EiLXUC8" class="resource-btn">📺 Python for Data Science <span>→</span></a>
+        <a href="https://www.youtube.com/watch?v=HXV3zeQKqGY" class="resource-btn">📺 SQL for Analytics <span>→</span></a>
+        <a href="https://www.kaggle.com/learn/pandas" class="resource-btn">📄 Pandas (Interactive) <span>→</span></a>
+        
+        <div class="practice-box">
+            <b>✍️ Practice:</b> Go to <a href="https://www.kaggle.com/">Kaggle.com</a> and complete the "Intro to Programming" micro-course.
+        </div>
     </div>
 
+    <!-- PHASE 3 -->
     <div class="card">
-        <h2>3. Machine Learning (AI)</h2>
-        <a href="https://www.coursera.org/learn/machine-learning">🤖 Andrew Ng's ML (Audit for free)</a>
-        <a href="https://course.fast.ai/">🧠 Deep Learning - Fast.ai</a>
+        <span class="phase-tag" style="background: #ff2d55;">PHASE 3 (Months 3-4)</span>
+        <h2>Machine Learning & AI</h2>
+        <p>Building the "brain" of the application. Move from basics to Deep Learning.</p>
+        
+        <a href="https://www.youtube.com/playlist?list=PLoROMvodv4rMiGQp3WXShtMGgzqpfVfbU" class="resource-btn">📺 Machine Learning Basics <span>→</span></a>
+        <a href="https://www.youtube.com/playlist?list=PLp7pW_hS-Y8Y0y0t2wV_R4mS-Wf3f7WjM" class="resource-btn">📺 Deep Learning (Fast.ai) <span>→</span></a>
+        
+        <div class="practice-box">
+            <b>✍️ Practice:</b> Use <a href="https://colab.research.google.com/">Google Colab</a> to build a "House Price Predictor" using Linear Regression.
+        </div>
     </div>
 
+    <!-- PHASE 4 -->
     <div class="card">
-        <h2>4. Practice (Build Projects)</h2>
-        <a href="https://colab.research.google.com/">💻 Google Colab (Free Coding Tool)</a>
-        <a href="https://www.kaggle.com/competitions">🏆 Join a Kaggle Competition</a>
+        <span class="phase-tag" style="background: #000;">PHASE 4 (Industry Ready)</span>
+        <h2>Production & MLOps</h2>
+        <p>How real companies deploy AI. Learn to make your models "live".</p>
+        
+        <a href="https://www.youtube.com/watch?v=S_YIDm9C_B0" class="resource-btn">📺 MLOps Zero to Hero <span>→</span></a>
+        <a href="https://www.youtube.com/watch?v=vW7G99w1l2I" class="resource-btn">📺 Deploy with Streamlit <span>→</span></a>
+        
+        <div class="practice-box">
+            <b>✍️ Practice:</b> Upload your code to GitHub and create a "Portfolio Website" using GitHub Pages.
+        </div>
     </div>
 
-    <p style="text-align: center; font-size: 0.8em; color: gray;">Use Safari "Add to Home Screen" to install</p>
+    <p style="text-align: center; color: #8e8e93; font-size: 12px;">App created for personal learning. All resources are free.</p>
+
 </body>
 </html>
